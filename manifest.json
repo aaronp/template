@@ -167,6 +167,25 @@
         "noLead": "Put the work on the board and limit what is in progress."
       },
       "starter": "# Board\n\n## To Do\n\n## Doing\n\n## Done\n"
+    },
+    {
+      "id": "faq",
+      "aliases": [],
+      "name": "FAQ",
+      "tool": "Markdown FAQ",
+      "package": "@pritzlaff/faq",
+      "bin": "faq",
+      "file": "docs/faq/faq.md",
+      "srcEnv": "FAQ_SRC",
+      "homepage": "https://github.com/aaronp/faq",
+      "spec": "https://aaronp.github.io/faq/spec.md",
+      "viewer": "https://aaronp.github.io/faq/",
+      "dashboard": {
+        "tint": "#E2E8F0",
+        "question": "Can people answer their own questions?",
+        "noLead": "Write down the questions people keep asking, with their answers."
+      },
+      "starter": "# FAQ\n"
     }
   ]
 }

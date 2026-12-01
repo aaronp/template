@@ -1,4 +1,4 @@
-.PHONY: usage dev dashboard dashboard-build snapshot testadr adr-snapshot goals goals-snapshot c4 c4-snapshot gantt gantt-snapshot agile agile-snapshot risks risks-snapshot celldeck celldeck-snapshot
+.PHONY: usage dev dashboard dashboard-build snapshot testadr adr-snapshot goals goals-snapshot c4 c4-snapshot gantt gantt-snapshot agile agile-snapshot risks risks-snapshot celldeck celldeck-snapshot faq faq-snapshot
 
 # This checkout's CLI and manifest (never the npm copy or the published manifest).
 P := node $(CURDIR)/bin/project.mjs --manifest $(CURDIR)/manifest.json
@@ -44,7 +44,9 @@ risks: | node_modules
 	$(BIN)/risk-register docs/risks/risks.md
 celldeck: | node_modules
 	$(BIN)/celldeck docs/overview/deck.json
-adr-snapshot goals-snapshot c4-snapshot gantt-snapshot agile-snapshot risks-snapshot celldeck-snapshot: | node_modules
+faq: | node_modules
+	$(BIN)/faq docs/faq/faq.md
+adr-snapshot goals-snapshot c4-snapshot gantt-snapshot agile-snapshot risks-snapshot celldeck-snapshot faq-snapshot: | node_modules
 	$(P) snapshot --force
 
 # Template only.

@@ -7,9 +7,9 @@ import { loadManifest, findTool, readRecord, writeRecord } from '../lib/manifest
 
 const load = () => loadManifest('./manifest.json');
 
-test('manifest has the eight areas in walkthrough order', async () => {
+test('manifest has the nine areas in walkthrough order', async () => {
   const m = await load();
-  assert.deepEqual(m.tools.map((t) => t.id), ['goals', 'architecture', 'overview', 'decisions', 'map', 'risks', 'schedule', 'work']);
+  assert.deepEqual(m.tools.map((t) => t.id), ['goals', 'architecture', 'overview', 'decisions', 'map', 'risks', 'schedule', 'work', 'faq']);
 });
 
 test("aliases match today's make targets", async () => {
