@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "FAQ",
+  "subtitle": "Questions & answers",
+  "status": {
+    "label": "Empty",
+    "tone": "neutral"
+  },
+  "heading": {
+    "primary": "0",
+    "label": "questions"
+  },
+  "legend": [],
+  "report": {},
+  "source": {
+    "label": "docs/faq/faq.md",
+    "url": "https://aaronp.github.io/faq/?src=https://aaronp.github.io/template/docs/faq/faq.md"
+  },
+  "updated": "2026-12-01"
+}
