@@ -22,6 +22,21 @@
   .small a.card { padding: 14px 16px; }
   .small a.card strong { font-size: 1rem; margin: 0; }
   a.card span { color: var(--muted); font-size: .9rem; }
+  /* The console: two tabs as radio buttons, so it toggles without script. */
+  .console { background: #12151c; color: #e6e8ec; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgb(20 23 31 / .18); }
+  .console .bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #262b36; flex-wrap: wrap; }
+  .console .dot { width: 10px; height: 10px; border-radius: 50%; background: #3a4050; }
+  .console .tabs { margin-left: auto; display: flex; gap: 4px; }
+  .console input { position: absolute; opacity: 0; pointer-events: none; }
+  .console label { font: 500 13px ui-monospace, "JetBrains Mono", Menlo, monospace; color: #8b93a1; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .console label:hover { color: #e6e8ec; }
+  #t-new:checked ~ .bar label[for=t-new], #t-existing:checked ~ .bar label[for=t-existing] { background: #262b36; color: #e6e8ec; }
+  #t-new:focus-visible ~ .bar label[for=t-new], #t-existing:focus-visible ~ .bar label[for=t-existing] { outline: 2px solid #8c9bff; }
+  .console pre { display: none; margin: 0; padding: 20px 24px; font: 14px/1.9 ui-monospace, "JetBrains Mono", Menlo, monospace; overflow-x: auto; }
+  #t-new:checked ~ .p-new, #t-existing:checked ~ .p-existing { display: block; }
+  .console .c { color: #8b93a1; }
+  .console .foot { padding: 12px 24px; border-top: 1px solid #262b36; font-size: 13px; color: #8b93a1; }
+  .console .foot a { color: #b9cbff; }
 </style>
 <main>
   <h1>{{name}}</h1>
@@ -29,5 +44,24 @@
   <h2>Start here</h2>
   <div class="grid">
 {{main}}  </div>
-{{areas}}</main>
+{{areas}}  <h2>Add to your project</h2>
+  <div class="console">
+    <input type="radio" name="add" id="t-new" checked>
+    <input type="radio" name="add" id="t-existing">
+    <div class="bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="tabs"><label for="t-new">Start new</label><label for="t-existing">Install in existing</label></div>
+    </div>
+<pre class="p-new"><span class="c"># copy the React app example: the app, every area and the Pages workflow</span>
+npx tiged aaronp/template/examples/react-app my-app
+cd my-app &amp;&amp; git init &amp;&amp; bun install
+make dev         <span class="c"># the app</span>
+make dashboard   <span class="c"># the dashboard and every area's editor</span></pre>
+<pre class="p-existing"><span class="c"># add the tools (or some: add adr risks schedule)</span>
+bunx @pritzlaff/project add all
+<span class="c"># write the Pages workflow: the app at /, this page at /project/</span>
+bunx project pages</pre>
+    <div class="foot">Then push, and set Settings → Pages → Source: “GitHub Actions”. More in the <a href="https://github.com/aaronp/template#installing-options">template README</a>.</div>
+  </div>
+</main>
 </html>
