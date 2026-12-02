@@ -11,8 +11,8 @@
       "file": "docs/goals/x-matrix.md",
       "srcEnv": "HK_SRC",
       "homepage": "https://github.com/aaronp/Hoshin-Kanri",
-      "spec": "https://aaronp.github.io/Hoshin-Kanri/spec.md",
-      "viewer": "https://aaronp.github.io/Hoshin-Kanri/",
+      "spec": "https://aaronp.github.io/hoshin-kanri/spec.md",
+      "viewer": "https://aaronp.github.io/hoshin-kanri/",
       "dashboard": {
         "tint": "#FFDCC6",
         "question": "Do you know the main goal?",

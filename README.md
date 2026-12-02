@@ -151,7 +151,7 @@ added tools (`project add` writes it).
 
 | Area | `make` target | File | Tool | Format |
 | --- | --- | --- | --- | --- |
-| Goals | `goals` | `docs/goals/x-matrix.md` | [`@pritzlaff/hoshin-kanri`](https://github.com/aaronp/Hoshin-Kanri) | [spec.md](https://aaronp.github.io/Hoshin-Kanri/spec.md) |
+| Goals | `goals` | `docs/goals/x-matrix.md` | [`@pritzlaff/hoshin-kanri`](https://github.com/aaronp/Hoshin-Kanri) | [spec.md](https://aaronp.github.io/hoshin-kanri/spec.md) |
 | Architecture | `c4` | `docs/architecture/c4.md` | [`@pritzlaff/c4`](https://github.com/aaronp/c4) | [spec.md](https://aaronp.github.io/c4/spec.md) |
 | Overview | `celldeck` | `docs/overview/deck.json` | [`@pritzlaff/celldeck`](https://github.com/aaronp/celldeck) | [deck.schema.json](https://aaronp.github.io/celldeck/deck.schema.json) |
 | Decisions | `adr` | `docs/adr/decisions.md` | [`@pritzlaff/adr`](https://github.com/aaronp/adr) | [spec.md](https://aaronp.github.io/adr/spec.md) |
