@@ -51,6 +51,15 @@ test('basic card renders', async () => {
   assert.equal(data.cards['docs/adr/card.json'].status.label, 'Not summarised');
 });
 
+test('links page escapes the project name', async () => {
+  const cwd = acmeProject();
+  const out = path.join(cwd, 'site');
+  await build({ cwd, out, pages: PAGES, name: '<b>A&B</b>' });
+  const index = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  assert.match(index, /<title>&lt;b&gt;A&amp;B&lt;\/b&gt;<\/title>/);
+  assert.doesNotMatch(index, /\{\{/);
+});
+
 test('project name: --name, then displayName, then name', () => {
   const cwd = acmeProject();
   fs.writeFileSync(path.join(cwd, 'package.json'), JSON.stringify({ name: 'my-proj', displayName: 'My Project' }));
@@ -69,6 +78,9 @@ test('--app publishes the app at the root and the project under project/', async
   assert.equal(fs.readFileSync(path.join(out, 'index.html'), 'utf8'), 'app');
   assert.ok(fs.existsSync(path.join(out, 'project/dashboard.html')));
   assert.ok(fs.existsSync(path.join(out, 'project/docs/adr/decisions.md')));
-  assert.match(fs.readFileSync(path.join(out, 'project/index.html'), 'utf8'), /href="\.\.\/"/);
+  const index = fs.readFileSync(path.join(out, 'project/index.html'), 'utf8');
+  assert.match(index, /href="\.\.\/"/);
+  // One card per area, opening its published file in the viewer.
+  assert.match(index, /href="https:\/\/aaronp\.github\.io\/hoshin-kanri\/\?src=https:\/\/x\.github\.io\/y\/project\/docs\/goals\/x-matrix\.md"/);
   assert.match(fs.readFileSync(path.join(out, 'project/docs/adr/card.json'), 'utf8'), /x\.github\.io\/y\/project\/docs\/adr/);
 });

@@ -13,6 +13,34 @@ adding the project tools. The app stays at the Pages root; the dashboard, `docs/
 The template repo publishes this example at [aaronp.github.io/template/react-app/](https://aaronp.github.io/template/react-app/)
 (dashboard: [.../react-app/project/dashboard.html](https://aaronp.github.io/template/react-app/project/dashboard.html)).
 
+## Start a new app from it
+
+```sh
+npx tiged aaronp/template/examples/react-app my-app      # or: bunx tiged …; copies just this folder, no git history
+# or, without tiged:
+git clone --depth 1 https://github.com/aaronp/template && cp -R template/examples/react-app my-app && rm -rf template
+
+cd my-app && git init && bun install
+make dev                                                 # the app; make dashboard for the project side
+```
+
+Rename `name`/`displayName` in `package.json` (the dashboard's title), push to GitHub, and set
+Settings → Pages → Source: "GitHub Actions". `.github/workflows/pages.yml` then publishes the app at
+`https://<owner>.github.io/<repo>/` and the landing page (App, Dashboard, API docs, one card per area) at `.../project/`.
+(`bun create` can't do this: it only takes a whole repo, not a folder in one.)
+
+## Add the same to an existing app
+
+In any app with a `build` script that writes `dist/`:
+
+```sh
+bunx @pritzlaff/project add all      # or some: add adr risks schedule; writes docs/, the Makefile block
+bunx project pages                   # writes .github/workflows/pages.yml (app at /, project site at /project/)
+```
+
+If the repo already has a Pages workflow, `project pages` leaves it alone and prints the one line to add after the
+app build: `npx project build --app dist --out _site` (then upload `_site`). Other output folders: change `dist`.
+
 ## How it got here
 
 Starting from the plain app (`package.json`, `vite.config.ts` with `base: './'`, `src/`, `components.json`,

@@ -37,6 +37,34 @@ Projects are self-contained units, with their respective data (goals, risks, arc
   once it's filled in.
 - `manifest.json` and `cards/`: the tools the CLI can add, published with the site (not in the npm package).
 
+## Installing options
+
+**1. A new repo.** Start from the [React app example](examples/react-app) (a hello-world app with every area
+already added and a Pages workflow that publishes both; live at
+[aaronp.github.io/template/react-app/](https://aaronp.github.io/template/react-app/)):
+
+```sh
+npx tiged aaronp/template/examples/react-app my-app   # copies just that folder, no git history
+# or: git clone --depth 1 https://github.com/aaronp/template && cp -R template/examples/react-app my-app && rm -rf template
+cd my-app && git init && bun install && make dev
+```
+
+Or, for the project docs alone with no app, `make clone` from this checkout (see [Using as a template](#using-as-a-template)).
+
+**2. An existing repo.** Add the tools, then the Pages workflow:
+
+```sh
+bunx @pritzlaff/project add all   # or some: add adr risks schedule; writes docs/ and a Makefile block
+bunx project pages                # writes .github/workflows/pages.yml: your app (if package.json has a build
+                                  # script) at the site root, the project site at /project/
+```
+
+Already have a Pages workflow? `project pages` leaves it alone and prints the one step to add; see
+[Alongside an existing app and Pages workflow](#alongside-an-existing-app-and-pages-workflow).
+
+Either way, push and set Settings → Pages → Source: "GitHub Actions". The app is then at
+`https://<owner>.github.io/<repo>/`, with a landing page (App, Dashboard, API docs, one card per area) at `.../project/`.
+
 ## Using as a template
 
 Create an empty repo on GitHub, then:
@@ -124,7 +152,6 @@ before any SPA fallback.
 With no workflow yet, `bunx project pages` writes one that does this when `package.json` has a `build` script.
 [`examples/react-app`](examples/react-app) is a shadcn/React app set up this way, published at
 [aaronp.github.io/template/react-app/](https://aaronp.github.io/template/react-app/) (`make react-app-build` builds it locally).
-
 <!-- template:end -->
 [![Goals](docs/goals/badge.svg)](https://aaronp.github.io/template/dashboard.html) [![Architecture](docs/architecture/badge.svg)](https://aaronp.github.io/template/dashboard.html) [![Decisions](docs/adr/badge.svg)](https://aaronp.github.io/template/dashboard.html) [![Risks](docs/risks/badge.svg)](https://aaronp.github.io/template/dashboard.html) [![Schedule](docs/schedule/badge.svg)](https://aaronp.github.io/template/dashboard.html) [![Delivery](docs/board/badge.svg)](https://aaronp.github.io/template/dashboard.html)
 
