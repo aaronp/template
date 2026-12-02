@@ -24,6 +24,13 @@ test('writes a card for every area', async () => {
   assert.equal(card(cwd, 'map').source.url, 'https://aaronp.github.io/decision-map/?src=https://x.github.io/y/docs/map/map.md');
 });
 
+test("cards link to the recorded viewer, not the package's default host", async () => {
+  const cwd = acmeProject();
+  only(cwd, ['goals']);
+  await snapshot({ cwd, pages: PAGES, force: true });
+  assert.match(card(cwd, 'goals').source.url, /^https:\/\/aaronp\.github\.io\/hoshin-kanri\/\?src=/);
+});
+
 test('pagesUrl adds one trailing slash', async () => {
   const cwd = acmeProject();
   assert.equal(pagesUrl(cwd, PAGES), PAGES + '/');
